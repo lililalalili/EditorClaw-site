@@ -1,0 +1,7 @@
+# Private textbook media must never be committed.
+*.mp3
+*.MP3
+*.zip
+*.ZIP
+node_modules/
+private-fixtures/

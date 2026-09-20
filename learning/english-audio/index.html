@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fcf8f0">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="听一听">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src blob:; connect-src 'none'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+  <meta name="description" content="在自己的设备上导入英语音频，中英文点播、离线复听。教材音频不会上传。">
+  <title>听一听 · 英语音频点播 | EditorClaw</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="听一听首页"><img src="./icon.svg" width="38" height="38" alt=""><span>听一听 <small>by EditorClaw</small></span></a>
+    <a href="#help" class="quiet-link">使用帮助</a>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div><p class="eyebrow">A LITTLE LISTEN, EVERY DAY</p><h1 id="hero-title">今天，想听哪一篇？</h1><p class="subtitle">说出单元或练习编号，让英语学习从听开始。</p></div>
+      <span class="privacy-pill"><span class="dot"></span>音频留在本机</span>
+    </section>
+    <div class="layout">
+      <div class="main-column">
+        <section class="card command-card" aria-labelledby="command-title">
+          <div class="section-head"><h2 id="command-title">点播一句话</h2><span class="tag">中文 / English</span></div>
+          <label class="sr-only" for="command">播放指令</label>
+          <textarea id="command" rows="2" maxlength="300" placeholder="试试：播放练习五，或 Unit 2 Story time"></textarea>
+          <div class="command-actions">
+            <div class="voice-controls"><label class="sr-only" for="speech-language">语音识别语言</label><select id="speech-language"><option value="zh-CN">中文</option><option value="en-US">English</option></select><button id="voice" class="secondary" type="button">语音输入</button></div>
+            <button id="execute" class="primary" type="button">开始点播 <span aria-hidden="true">↗</span></button>
+          </div>
+          <p id="voice-hint" class="microcopy">文字始终支持中英文，也可使用手机键盘的听写按钮。</p>
+          <div class="examples" aria-label="试试这些指令"><button data-example="练习五">练习五</button><button data-example="课本 Unit 1 Topic words">第一单元词汇</button><button data-example="Starter Numbers">Starter Numbers</button></div>
+          <p id="feedback" class="feedback" role="status" aria-live="polite">先导入自己的音频 ZIP，再开始点播。</p>
+          <div id="candidates" class="candidate-list" hidden aria-label="请选择音频"></div>
+        </section>
+        <section class="card player-card" aria-labelledby="player-title">
+          <div class="player-top"><div class="record" aria-hidden="true"><span>♪</span></div><div class="track-info"><p id="player-state" class="eyebrow">准备聆听</p><h2 id="player-title">一段音频，一点进步</h2><p id="player-source" class="muted">选择曲目后会显示在这里</p></div></div>
+          <audio id="audio" preload="metadata" playsinline></audio>
+          <label class="sr-only" for="seek">播放进度</label><input id="seek" type="range" min="0" max="1000" value="0" disabled>
+          <div class="time-row"><span id="elapsed">0:00</span><span id="duration">0:00</span></div>
+          <div class="play-controls"><button id="replay" class="round secondary" disabled>↶<span>重播</span></button><button id="toggle" class="play-main" disabled>播放</button><button id="stop" class="round secondary" disabled>■<span>停止</span></button></div>
+          <div class="player-options"><label>播放速度 <select id="speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label><label class="check-label"><input type="checkbox" id="loop">单曲循环</label><button id="favorite-current" class="text-button" disabled>☆ 收藏</button></div>
+        </section>
+        <section class="card library-card" aria-labelledby="library-title">
+          <div class="section-head"><h2 id="library-title">我的音频库</h2><span id="track-count" class="tag">0 篇</span></div>
+          <div class="library-tools"><label class="sr-only" for="search">搜索音频</label><input id="search" type="search" placeholder="搜索标题、单元或中文栏目"><label class="sr-only" for="book-filter">音频来源</label><select id="book-filter"><option value="">全部来源</option></select></div>
+          <div class="tabs" aria-label="音频列表筛选"><button data-filter="all" aria-pressed="true">全部音频</button><button data-filter="recent" aria-pressed="false">最近播放</button><button data-filter="favorites" aria-pressed="false">我的收藏</button></div>
+          <div id="library"><div class="empty-state"><span aria-hidden="true">♫</span><h3>把你的音频带进来</h3><p>点击“导入音频 ZIP”，保留原来的目录，建立属于你的音频库。</p></div></div>
+        </section>
+      </div>
+      <aside class="side-column">
+        <section class="card import-card" aria-labelledby="import-title"><div class="section-head"><h2 id="import-title">本机音频</h2><span aria-hidden="true">↙</span></div><p class="muted">网页提供播放器。你选择的教材音频只在当前设备、当前浏览器中保存，不会上传。</p>
+          <button id="import-button" class="primary full-width">导入音频 ZIP</button><input id="zip-input" type="file" accept=".zip,application/zip,application/x-zip-compressed" hidden>
+          <div id="import-progress" hidden><progress id="progress" max="100" value="0"></progress><p id="progress-text" role="status"></p><button id="cancel-import" class="text-button">取消导入</button></div>
+          <p id="storage-info" class="microcopy">未导入音频</p><p id="offline-status" class="microcopy">正在准备离线页面…</p>
+          <button id="persist" class="text-button">申请保留本机存储</button>
+          <details class="manage"><summary>管理本机数据</summary><p class="microcopy">删除仅影响这个浏览器的音频和收藏，不会删除原 ZIP。</p><button id="clear-library" class="danger" disabled>清除本机音频</button></details>
+        </section>
+        <section class="tip-card"><p class="eyebrow">SMALL STEPS</p><h2>听一遍，再听一遍。</h2><p>不必说年级和册别。<br>“Reading five”和“练习五”<br>都能找到同一篇。</p><div class="wave" aria-hidden="true">▂ ▅ ▃ ▇ ▄ ▆ ▂ ▅ ▃</div></section>
+        <section id="help" class="card help-card"><h2>开始使用</h2><ol><li>将原始音频 ZIP 保存到 iPhone 的“文件”。</li><li>用 Safari 打开本页。若要添加到主屏幕，建议先添加并从新图标打开，再导入。</li><li>导入 ZIP，等待完成。点选曲目或输入指令。</li></ol><details><summary>离线与隐私说明</summary><p>页面缓存成功且音频导入后，文字点播和播放可以离线使用。请不要使用无痕浏览；清理网站数据、系统回收空间或更换浏览器都可能需要重新导入，请保留原 ZIP。</p><p>本页不上传音频、曲目目录、收藏或文字指令，也不调用大模型。语音按钮默认不启动；如启用浏览器语音识别，麦克风语音可能由浏览器厂商的在线服务处理，并不保证离线。</p><p>网页不是独立保险库：同域名下受信任的网站代码共享浏览器存储边界。后台、锁屏播放和语音识别需以具体 iPhone / Safari 实测为准。</p><p>不会自动同步到其他手机。原始目录名与文件名保存在本机；简短界面名称只用于显示。</p></details></section>
+      </aside>
+    </div>
+  </main>
+  <footer><span>EditorClaw · 听一听</span><span>不上传教材音频 · 无需账号 · v1.0</span></footer>
+  <dialog id="voice-dialog"><h2>启用浏览器语音识别？</h2><p>网页不会上传教材音频。但你说出的指令可能发送到浏览器厂商的识别服务，不一定在本机处理，也可能需要网络。</p><p>不同浏览器支持情况不同；你随时可以改用文字输入。</p><div class="dialog-actions"><button id="voice-no" class="secondary">暂不启用</button><button id="voice-yes" class="primary">同意并开始</button></div></dialog>
+  <dialog id="replace-dialog"><h2>替换本机曲库？</h2><p>新 ZIP 完整导入成功后，才会删除旧的本机音频拷贝。导入失败会保留旧曲库。不会改动原始 ZIP。</p><div class="dialog-actions"><button id="replace-no" class="secondary">取消</button><button id="replace-yes" class="primary">选择新 ZIP</button></div></dialog>
+  <dialog id="clear-dialog"><h2>清除本机音频？</h2><p>将删除此浏览器中保存的音频、收藏和播放记录。需要原 ZIP 才能重新导入。不会删除设备上的原始文件。</p><div class="dialog-actions"><button id="clear-no" class="secondary">取消</button><button id="clear-yes" class="danger">确认清除</button></div></dialog>
+  <noscript>此播放器需要 JavaScript。启用后，所有导入和播放操作都在本机完成。</noscript>
+</body>
+</html>
