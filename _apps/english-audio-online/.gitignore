@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.wrangler/
+.private/
+*.private.json
+.dev.vars*
+.env*
+*.mp3
+*.MP3
+*.zip
+*.ZIP

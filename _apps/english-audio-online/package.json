@@ -1,0 +1,17 @@
+{
+  "name": "editorclaw-english-audio-online",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node --test tests/*.test.mjs",
+    "prepare-audio": "node scripts/prepare-audio.mjs",
+    "configure": "node scripts/configure.mjs",
+    "deploy": "node scripts/deploy.mjs",
+    "upload-audio": "node scripts/upload-audio.mjs"
+  },
+  "dependencies": { "jose": "6.2.12" },
+  "devDependencies": { "esbuild": "0.28.2", "jsdom": "26.1.0", "wrangler": "4.135.0" }
+}

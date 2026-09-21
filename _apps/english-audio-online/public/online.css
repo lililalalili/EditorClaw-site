@@ -1,0 +1,4 @@
+.account{overflow-wrap:anywhere;font-size:.9rem;color:var(--green,#216458);padding:14px 0;border-block:1px solid #e3e8df}
+.login-again:not([hidden]){display:inline-block;text-decoration:none;margin-top:10px}
+[hidden]{display:none!important}
+@media(max-width:640px){.side-column{order:2}.main-column{order:1}.hero{gap:16px}.account-card{margin-top:4px}}

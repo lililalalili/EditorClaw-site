@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fcf8f0"><meta name="robots" content="noindex,nofollow,noarchive">
+  <title>听一听 · 在线音频 | EditorClaw</title>
+  <link rel="icon" href="/icon.svg"><link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/online.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/" aria-label="听一听首页"><img src="/icon.svg" width="38" height="38" alt=""><span>听一听 <small>by EditorClaw</small></span></a><button id="logout" class="text-button">退出登录</button></header>
+  <main>
+    <section class="hero"><div><p class="eyebrow">A LITTLE LISTEN, EVERY DAY</p><h1>登录一次，随时听。</h1><p class="subtitle">说出单元或练习编号，在线点播自己的英语音频。</p></div><span class="privacy-pill"><span class="dot"></span>仅授权账号可访问</span></section>
+    <div class="layout">
+      <div class="main-column">
+        <section class="card command-card" aria-labelledby="command-title"><div class="section-head"><h2 id="command-title">今天，想听哪一篇？</h2><span class="tag">中文 / English</span></div>
+          <label class="sr-only" for="command">播放指令</label><textarea id="command" rows="2" maxlength="300" placeholder="试试：播放练习五，或 Unit 2 Story time"></textarea>
+          <div class="command-actions"><div class="voice-controls"><label class="sr-only" for="speech-language">语音识别语言</label><select id="speech-language"><option value="zh-CN">中文</option><option value="en-US">English</option></select><button id="voice" class="secondary" disabled>语音输入</button></div><button id="execute" class="primary" disabled>开始点播 ↗</button></div>
+          <p id="voice-hint" class="microcopy">支持中英文文字，也可使用手机键盘听写。</p>
+          <div class="examples"><button data-example="练习五" disabled>练习五</button><button data-example="课本 Unit 1 Topic words" disabled>第一单元词汇</button><button data-example="Starter Numbers" disabled>Starter Numbers</button></div>
+          <p id="feedback" class="feedback" role="status" aria-live="polite">正在验证登录并加载音频库…</p><div id="candidates" class="candidate-list" hidden></div>
+          <a id="login-again" class="primary login-again" href="/" hidden>重新登录</a>
+        </section>
+        <section class="card player-card" aria-labelledby="player-title"><div class="player-top"><div class="record" aria-hidden="true"><span>♪</span></div><div class="track-info"><p id="player-state" class="eyebrow">准备聆听</p><h2 id="player-title">一段音频，一点进步</h2><p id="player-source" class="muted">选一篇，开始今天的练习。</p></div></div>
+          <audio id="audio" preload="metadata" playsinline></audio><label class="sr-only" for="seek">播放进度</label><input id="seek" type="range" min="0" max="1000" value="0" disabled><div class="time-row"><span id="elapsed">0:00</span><span id="duration">0:00</span></div>
+          <div class="play-controls"><button id="replay" class="round secondary" disabled>↶<span>重播</span></button><button id="toggle" class="play-main" disabled>播放</button><button id="stop" class="round secondary" disabled>■<span>停止</span></button></div>
+          <div class="player-options"><label>播放速度 <select id="speed"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label><label class="check-label"><input type="checkbox" id="loop">单曲循环</label><button id="favorite-current" class="text-button" disabled>☆ 收藏</button></div>
+        </section>
+        <section class="card library-card" aria-labelledby="library-title"><div class="section-head"><h2 id="library-title">我的音频库</h2><span id="track-count" class="tag">正在加载</span></div>
+          <div class="library-tools"><label class="sr-only" for="search">搜索音频</label><input id="search" type="search" placeholder="搜索标题、单元或中文栏目"><label class="sr-only" for="book-filter">音频来源</label><select id="book-filter"><option value="">全部来源</option></select></div>
+          <div class="tabs"><button data-filter="all" aria-pressed="true">全部音频</button><button data-filter="recent" aria-pressed="false">最近播放</button><button data-filter="favorites" aria-pressed="false">我的收藏</button></div><div id="library"><p class="empty-state">正在加载…</p></div>
+        </section>
+      </div>
+      <aside class="side-column">
+        <section class="card account-card"><div class="section-head"><h2>在线播放</h2><span aria-hidden="true">↗</span></div><p class="muted">无需导入 ZIP。登录后，即可在手机或电脑上点播。</p><p id="account" class="account">正在验证账号…</p><p id="connection" class="microcopy">播放需要网络连接</p><p class="microcopy">收藏和最近播放保存在当前浏览器，按账号区分。</p></section>
+        <section class="tip-card"><p class="eyebrow">SMALL STEPS</p><h2>听一遍，再听一遍。</h2><p>“Reading five”和“练习五”<br>都能找到同一篇。<br>不必说年级和册别。</p><div class="wave" aria-hidden="true">▂ ▅ ▃ ▇ ▄ ▆ ▂ ▅ ▃</div></section>
+        <section class="card help-card"><h2>使用帮助</h2><ol><li>输入单元、栏目或练习编号。</li><li>出现多个来源时，点选要听的那一篇。</li><li>说“暂停”“继续播放”或“再听一遍”，也可点按钮控制。</li></ol><details><summary>登录与隐私</summary><p>教材音频存放在私有存储中，网页和音频请求均验证登录权限。转发网址不会给他人开放访问。</p><p>语音输入需单独同意；浏览器厂商可能在线处理你说出的指令。文字点播不调用大模型。</p><p>退出登录会停止播放。已授权播放的内容仍可能被录音或保存，这不是防复制系统。</p><p>在线播放需要网络；锁屏播放及语音识别取决于 iPhone 和浏览器支持。</p></details></section>
+      </aside>
+    </div>
+  </main>
+  <footer><span>EditorClaw · 听一听</span><span>在线版 · 仅授权账号</span></footer>
+  <dialog id="voice-dialog"><h2>启用浏览器语音识别？</h2><p>你说出的指令可能由浏览器厂商的在线识别服务处理。不启用也能使用文字点播。</p><div class="dialog-actions"><button id="voice-no" class="secondary">暂不启用</button><button id="voice-yes" class="primary">同意并开始</button></div></dialog>
+  <noscript>请启用 JavaScript 后使用播放器。</noscript>
+</body>
+</html>
