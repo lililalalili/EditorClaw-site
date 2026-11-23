@@ -1,0 +1,51 @@
+未来校园 AIGC 作业｜配乐提示词记录
+========================================
+
+一、生成设置
+
+曲名：未来校园 / Tomorrow's Campus
+平台：Runway
+提交日期：2026年11月23日（北京时间）
+时长设置：60秒
+纯器乐设置：开启（forceInstrumental = true）
+风格目标：明亮、温暖、轻快的科幻校园背景音乐
+节奏目标：约112 BPM，4/4拍
+用途：为未来校园最终图片配乐，用于AIGC作业展示
+
+二、实际提交的提示词（英文原文）
+
+Create an original 60-second instrumental soundtrack titled "Tomorrow's Campus" for a bright, imaginative futuristic school illustration.
+
+Style and mood: uplifting cinematic electronic music with a warm, playful, optimistic educational adventure feeling. Moderately energetic at approximately 112 BPM, 4/4 time, with a bright major-key melody. Welcoming, curious and hopeful.
+
+Instrumentation: a memorable warm piano theme, sparkling synthesizer arpeggios, delicate glockenspiel accents, a little playful marimba, light orchestral strings, rounded bass and gentle electronic drums. Clear melody, balanced dynamics, tasteful layers and smooth transitions.
+
+Visual inspiration: three rocket-shaped classroom buildings, a holographic English lesson, students exploring staggered VR basketball, swimming and running stations, and friendly robots of different shapes serving meals while moving in different directions. The rocket shapes are school architecture; convey discovery, learning and friendly technology.
+
+Musical structure:
+0-10 seconds: a gentle, magical opening with piano and shimmering electronic textures.
+10-25 seconds: introduce a cheerful, memorable piano melody with light strings and glockenspiel.
+25-45 seconds: develop the same melody with a lively but gentle electronic groove and playful marimba, evoking active VR sports and busy helpful robots.
+45-55 seconds: bring back the main theme in a warm, inspiring peak.
+55-60 seconds: resolve naturally into a clear, peaceful final chord with a short reverb tail. Finish cleanly within 60 seconds; no abrupt cut.
+
+Instrumental only: no vocals, lyrics, choir, humming, rap or spoken words. No sound effects, announcements, crowd noise, rocket engines, dark suspense, heavy distortion or aggressive EDM drops. Polished, pleasant background music for a school AIGC presentation.
+
+三、对应中文说明（用于理解与作业记录，未作为第二次生成请求提交）
+
+请为一幅明亮、富有想象力的未来校园插画创作一段60秒的原创纯音乐，曲名《未来校园》。
+
+风格：融合电影配乐与电子音乐，明亮、温暖、轻快，体现好奇心、学习乐趣和对未来的希望。节奏约112 BPM，4/4拍，以明亮的大调旋律为主。
+
+配器：温暖且容易记住的钢琴主旋律，晶莹的合成器琶音，少量钟琴和木琴点缀，轻弦乐、圆润的贝斯及柔和电子鼓。旋律清晰，层次适度，过渡流畅。
+
+画面背景：三栋火箭造型教学楼、全息英语课堂、错开布置的VR投篮、游泳和跑步设备，以及不同造型、朝不同方向送餐的友好机器人。火箭造型属于校园建筑，音乐表现探索、学习和友善的科技感。
+
+结构：0—10秒以钢琴和闪烁电子音色柔和引入；10—25秒展开轻快主题；25—45秒保持主题并增加轻电子节奏和木琴，呼应VR运动与机器人送餐；45—55秒回归主题、形成温暖的小高潮；55—60秒自然落到平和的结束和弦，保留短暂余响，在60秒内完整结束。
+
+纯音乐，不含歌声、歌词、合唱、哼唱、说唱或旁白；不含人群声、广播、火箭引擎等音效；避免阴暗悬疑、强烈失真和激烈电音段落。适合作为校园AIGC作业展示的背景音乐。
+
+四、创作思路
+
+用钢琴主旋律表现校园生活的亲切感，以晶莹合成器与钟琴呼应全息课堂和智能设备；中段加入轻快节奏，表现VR运动与机器人送餐的活力，结尾回归主题并自然收束。上述音色、节奏和分段均为提示词的设计目标。
+

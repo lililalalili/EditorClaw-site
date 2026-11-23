@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2563eb">
+  <meta name="description" content="肖悦瞳的 AIGC 作品《未来校园》：三栋火箭教学楼、全息英语课堂与 VR 运动，以及一分钟校园配乐。查看四轮图像创作过程、配乐设计与完整提示词。">
+  <title>未来校园 · Tomorrow’s Campus | AIGC 图像与音乐作品</title>
+  <link rel="stylesheet" href="./music.css">
+  <script src="./music.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="home-link" href="../../">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 6-6 6 6 6M8 12h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        返回首页
+      </a>
+      <nav aria-label="本页导航">
+        <a href="#process">图像创作</a>
+        <a href="#music-design">配乐设计</a>
+        <a href="#prompts">提示词</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-shell">
+    <section class="work-intro" aria-labelledby="work-title">
+      <p class="eyebrow"><span aria-hidden="true"></span>AIGC · 图像与音乐创作</p>
+      <div class="title-row">
+        <div>
+          <h1 id="work-title">未来校园</h1>
+          <p class="english-title" lang="en">Tomorrow’s Campus</p>
+        </div>
+        <div class="creator">
+          <span class="creator-mark" aria-hidden="true">肖</span>
+          <div><p>肖悦瞳 <span>· 四（5）班</span></p><time datetime="2026-11-23">2026.11.23</time></div>
+        </div>
+      </div>
+      <p class="intro-copy">把未来校园的想象，画成一幅图，再配上一分钟的音乐。</p>
+    </section>
+
+    <section class="showcase" aria-label="图像作品与配乐">
+      <figure class="artwork" id="artwork">
+        <a class="artwork-link" href="./assets/campus.png" target="_blank" rel="noopener" aria-label="在新窗口查看未来校园原图">
+          <picture>
+            <source srcset="./assets/campus.webp" type="image/webp">
+            <img src="./assets/campus.png" width="1670" height="942" fetchpriority="high" decoding="async" alt="未来校园全景：三栋火箭形教学楼，左侧教室显示英语全息课程；操场上的 VR 投篮、游泳模拟器和跑步机前后错开，泳者由黄色弹力绳支撑；右侧餐厅内，多种机器人朝不同方向送餐。">
+          </picture>
+        </a>
+        <figcaption>
+          <div><h2>图像作品</h2><span>第4轮 · 最终图</span></div>
+          <a href="./assets/campus.png" target="_blank" rel="noopener">查看原图 <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
+
+      <aside class="player-card" id="listen" aria-labelledby="player-heading">
+        <p class="player-kicker"><span class="status-dot" aria-hidden="true"></span>配乐试听</p>
+        <h2 id="player-heading">未来校园</h2>
+        <p class="player-subtitle" lang="en">Tomorrow’s Campus</p>
+        <div class="player-time" aria-hidden="true"><span id="playback-current">00:00</span><span class="time-separator">/</span><span data-audio-duration>01:00</span></div>
+        <button class="play-button" id="play-toggle" type="button" aria-controls="campus-audio" aria-pressed="false" hidden>
+          <span class="play-button-icon" aria-hidden="true">
+            <svg class="play-icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 4.8c0-.8.9-1.3 1.6-.9l10.1 7.2a1.1 1.1 0 0 1 0 1.8L9.6 20.1c-.7.4-1.6-.1-1.6-.9V4.8Z"/></svg>
+            <svg class="pause-icon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" hidden><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+          </span>
+          <span id="play-label">播放配乐</span>
+        </button>
+        <audio id="campus-audio" controls preload="metadata" aria-label="未来校园配乐播放器" aria-describedby="player-status">
+          <source src="./assets/tomorrow-campus.mp3" type="audio/mpeg">
+          您的浏览器无法播放此音频。<a href="./assets/tomorrow-campus.mp3" download="明日校园-60秒-纯音乐-四5班-肖悦瞳.mp3">下载 MP3 后收听</a>。
+        </audio>
+        <p class="player-status" id="player-status" role="status" aria-live="polite" aria-atomic="true">手动播放，开启一分钟校园想象。</p>
+        <a class="download-button" href="./assets/tomorrow-campus.mp3" download="明日校园-60秒-纯音乐-四5班-肖悦瞳.mp3">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v4h14v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          下载 MP3
+        </a>
+        <p class="player-footnote">本次上传的原音频文件</p>
+        <noscript><p class="noscript-note">可直接使用上方音频播放器播放、暂停和调整进度。</p></noscript>
+      </aside>
+    </section>
+
+    <ul class="scene-notes" aria-label="画面中的校园场景">
+      <li><span>01</span>火箭造型教学楼</li>
+      <li><span>02</span>全息英语课堂</li>
+      <li><span>03</span>VR 运动操场</li>
+      <li><span>04</span>机器人送餐</li>
+    </ul>
+
+    <section class="content-section" id="process" aria-labelledby="process-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / IMAGE PROCESS</p><h2 id="process-heading">从一个想法，到一座未来校园</h2></div>
+        <span class="section-label">4轮图像创作</span>
+      </div>
+      <p class="section-lead">先描绘校园全貌，再逐步完善运动设备、课堂内容和机器人的活动。以下四轮要求来自本次对话，原始用字保留。</p>
+      <ol class="image-timeline">
+        <li class="process-step">
+          <div class="step-number" aria-hidden="true">01</div>
+          <div class="step-body"><p class="step-eyebrow">提出整体想象</p><h3>让未来校园成形</h3><p>三栋火箭造型教学楼、VR 运动操场、机器人餐厅与全息教室，一同构成校园的主要场景。</p>
+            <details><summary>第1轮原始提示词</summary><blockquote>一个未来校园，里面有3栋教学楼是火箭的造型，前面是个操场操场上面有VR模拟投篮和VR模拟游泳，还有一个模拟跑步机操场旁边有一个餐厅餐厅里面有很多机器人在送餐教室里是全息投影，帮我生成一张图片</blockquote></details>
+          </div>
+        </li>
+        <li class="process-step">
+          <div class="step-number" aria-hidden="true">02</div>
+          <div class="step-body"><p class="step-eyebrow">调整空间与细节</p><h3>让运动场景更清楚</h3><p>错开三项运动设备的位置，并为模拟游泳者增加弹力支撑；黄色弹力绳成为设备上的清晰细节。</p>
+            <details><summary>第2轮原始提示词</summary><blockquote>把操场上VR模拟投篮游泳模拟跑步机错开把模拟游泳设备上的人用橡皮筋固定，其他的不变</blockquote></details>
+          </div>
+        </li>
+        <li class="process-step">
+          <div class="step-number" aria-hidden="true">03</div>
+          <div class="step-body"><p class="step-eyebrow">丰富校园内容</p><h3>英语课堂与多种机器人</h3><p>全息课程改为英语，餐厅中出现双足、轮式、多层托盘及猫耳造型的送餐机器人。</p>
+            <details><summary>第3轮原始提示词</summary><blockquote>把全息投影中显示的课程改为英语把餐厅里的机器人种类变多，其他不变</blockquote></details>
+          </div>
+        </li>
+        <li class="process-step">
+          <div class="step-number" aria-hidden="true">04</div>
+          <div class="step-body"><p class="step-eyebrow">完善活动姿态</p><h3>让送餐方向自然变化</h3><p>机器人分别朝向不同餐桌与通道，呈现正面、侧面及背面的送餐姿态，形成最终展示的画面。</p>
+            <details><summary>第4轮原始提示词</summary><blockquote>机器人不要都找一个方向，其他不变</blockquote></details>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="content-section music-section" id="music-design" aria-labelledby="music-heading">
+      <div class="section-heading"><div><p class="eyebrow">02 / SOUNDTRACK DESIGN</p><h2 id="music-heading">把画面的想象，写进配乐设计</h2></div></div>
+      <p class="section-lead">配乐创作方式与说明来自上传的《AIGC音乐创作记录》Word：先由 ChatGPT 整理设计方案与提示词，再使用 Runway 生成60秒纯器乐配乐。</p>
+      <ol class="method-strip">
+        <li><span>01</span><div><h3>画面提供灵感</h3><p>以最终校园图确定科技、教育、活力、梦想与未来的主题。</p></div></li>
+        <li><span>02</span><div><h3>ChatGPT 整理方案</h3><p>明确风格、配器和段落安排，形成中英文提示词记录。</p></div></li>
+        <li><span>03</span><div><h3>Runway 生成配乐</h3><p>时长设置为60秒，开启纯器乐设置，实际提交英文提示词。</p></div></li>
+      </ol>
+      <details class="request-details"><summary>查看 Word 中给 ChatGPT 的创作要求</summary><div class="prompt-verbatim">使用的 Runway 音乐生成功能，为附件中这张未来校园图片适合配一段轻快、充满科技感、富有希望的纯音乐。做成约60秒的原创背景音乐，作为附件图片的配乐。 
+主题：科技、教育、活力、梦想、未来。
+先生成设计方案，再执行。输出完整的音乐生成的中英文提示词。</div></details>
+
+      <div class="design-goals">
+        <div class="goals-heading"><h3>配乐设计目标</h3><p>以下音色、节奏和分段来自创作提示词。</p></div>
+        <dl class="design-stats">
+          <div><dt>时长设置</dt><dd>60<span>秒</span></dd></div>
+          <div><dt>速度目标</dt><dd>112<span>BPM 左右</span></dd></div>
+          <div><dt>节拍目标</dt><dd>4/4<span>拍</span></dd></div>
+          <div><dt>情绪与调性目标</dt><dd class="mood-stat">明亮大调<span>温暖 · 轻快 · 希望</span></dd></div>
+        </dl>
+        <ul class="instrument-tags" aria-label="提示词中的目标配器"><li>温暖钢琴</li><li>晶莹合成器</li><li>钟琴与木琴</li><li>轻弦乐</li><li>圆润贝斯</li><li>柔和电子鼓</li></ul>
+      </div>
+
+      <div class="section-subheading"><h3>一分钟的段落设计</h3><p id="seek-hint" hidden>点击时间定位试听；暂停时定位不会开始播放。</p></div>
+      <ol class="music-timeline" aria-label="提示词设计的配乐段落">
+        <li><button type="button" class="segment" data-seek="0" data-end="10" aria-label="定位到00:00：柔和引入，设计段落" disabled><span class="segment-time">00:00 — 00:10</span><strong>柔和引入</strong><span class="segment-copy">钢琴与闪烁电子音色</span></button></li>
+        <li><button type="button" class="segment" data-seek="10" data-end="25" aria-label="定位到00:10：轻快主题，设计段落" disabled><span class="segment-time">00:10 — 00:25</span><strong>轻快主题</strong><span class="segment-copy">展开清楚、易记的旋律</span></button></li>
+        <li><button type="button" class="segment" data-seek="25" data-end="45" aria-label="定位到00:25：校园活力，设计段落" disabled><span class="segment-time">00:25 — 00:45</span><strong>校园活力</strong><span class="segment-copy">轻电子节奏与木琴加入</span></button></li>
+        <li><button type="button" class="segment" data-seek="45" data-end="55" aria-label="定位到00:45：温暖回归，设计段落" disabled><span class="segment-time">00:45 — 00:55</span><strong>温暖回归</strong><span class="segment-copy">回到主题，形成小高潮</span></button></li>
+        <li><button type="button" class="segment" data-seek="55" data-end="60" aria-label="定位到00:55：自然收束，设计段落" disabled><span class="segment-time">00:55 — 01:00</span><strong>自然收束</strong><span class="segment-copy">平和的结束和弦与短余响</span></button></li>
+      </ol>
+      <blockquote class="creative-note"><p>用钢琴主旋律表现校园生活的亲切感，以晶莹合成器与钟琴呼应全息课堂和智能设备；中段加入轻快节奏，表现VR运动与机器人送餐的活力，结尾回归主题并自然收束。上述音色、节奏和分段均为提示词的设计目标。</p><cite>创作思路 · 摘自上传的音乐创作记录</cite></blockquote>
+    </section>
+
+    <section class="content-section" id="prompts" aria-labelledby="prompts-heading">
+      <div class="section-heading"><div><p class="eyebrow">03 / PROMPT NOTES</p><h2 id="prompts-heading">完整提示词，保留创作过程</h2></div><a class="text-download" href="./assets/music-prompts.txt" download="未来校园_配乐提示词_中英文.txt">下载中英文 TXT <span aria-hidden="true">↓</span></a></div>
+      <p class="section-lead">中文内容按上传的 Word 转录，用于理解与作业记录。根据配套 TXT，实际提交给 Runway 的是英文原文，中文没有作为另一次生成请求提交。</p>
+      <details class="prompt-panel" open>
+        <summary><span><strong>中文提示词全文</strong><small>Word 中的对应中文说明</small></span><span class="prompt-language" aria-hidden="true">中文</span></summary>
+        <div class="prompt-content" lang="zh-CN"><p>请为一幅明亮、富有想象力的未来校园插画创作一段60秒的原创纯音乐，曲名《未来校园》。</p>
+<p>风格：融合电影配乐与电子音乐，明亮、温暖、轻快，体现好奇心、学习乐趣和对未来的希望。节奏约112 BPM，4/4拍，以明亮的大调旋律为主。</p>
+<p>配器：温暖且容易记住的钢琴主旋律，晶莹的合成器琶音，少量钟琴和木琴点缀，轻弦乐、圆润的贝斯及柔和电子鼓。旋律清晰，层次适度，过渡流畅。</p>
+<p>画面背景：三栋火箭造型教学楼、全息英语课堂、错开布置的VR投篮、游泳和跑步设备，以及不同造型、朝不同方向送餐的友好机器人。火箭造型属于校园建筑，音乐表现探索、学习和友善的科技感。</p>
+<p>结构：0—10秒以钢琴和闪烁电子音色柔和引入；10—25秒展开轻快主题；25—45秒保持主题并增加轻电子节奏和木琴，呼应VR运动与机器人送餐；45—55秒回归主题、形成温暖的小高潮；55—60秒自然落到平和的结束和弦，保留短暂余响，在60秒内完整结束。</p>
+<p>纯音乐，不含歌声、歌词、合唱、哼唱、说唱或旁白；不含人群声、广播、火箭引擎等音效；避免阴暗悬疑、强烈失真和激烈电音段落。适合作为校园AIGC作业展示的背景音乐。</p></div>
+      </details>
+      <details class="prompt-panel">
+        <summary><span><strong>实际提交的英文提示词</strong><small>配套 TXT 中的英文原文</small></span><span class="prompt-language" aria-hidden="true">EN</span></summary>
+        <div class="prompt-content" lang="en"><pre class="prompt-verbatim">Create an original 60-second instrumental soundtrack titled "Tomorrow's Campus" for a bright, imaginative futuristic school illustration.
+
+Style and mood: uplifting cinematic electronic music with a warm, playful, optimistic educational adventure feeling. Moderately energetic at approximately 112 BPM, 4/4 time, with a bright major-key melody. Welcoming, curious and hopeful.
+
+Instrumentation: a memorable warm piano theme, sparkling synthesizer arpeggios, delicate glockenspiel accents, a little playful marimba, light orchestral strings, rounded bass and gentle electronic drums. Clear melody, balanced dynamics, tasteful layers and smooth transitions.
+
+Visual inspiration: three rocket-shaped classroom buildings, a holographic English lesson, students exploring staggered VR basketball, swimming and running stations, and friendly robots of different shapes serving meals while moving in different directions. The rocket shapes are school architecture; convey discovery, learning and friendly technology.
+
+Musical structure:
+0-10 seconds: a gentle, magical opening with piano and shimmering electronic textures.
+10-25 seconds: introduce a cheerful, memorable piano melody with light strings and glockenspiel.
+25-45 seconds: develop the same melody with a lively but gentle electronic groove and playful marimba, evoking active VR sports and busy helpful robots.
+45-55 seconds: bring back the main theme in a warm, inspiring peak.
+55-60 seconds: resolve naturally into a clear, peaceful final chord with a short reverb tail. Finish cleanly within 60 seconds; no abrupt cut.
+
+Instrumental only: no vocals, lyrics, choir, humming, rap or spoken words. No sound effects, announcements, crowd noise, rocket engines, dark suspense, heavy distortion or aggressive EDM drops. Polished, pleasant background music for a school AIGC presentation.</pre></div>
+      </details>
+    </section>
+
+    <section class="source-note" aria-labelledby="sources-heading">
+      <h2 id="sources-heading">作品与记录来源</h2>
+      <p>图像作品、配乐设置、中文提示词与创作思路来自本次上传的《AIGC音乐创作记录》Word；实际英文提示词及提交说明来自配套 TXT。四轮图像生成过程依据本次对话整理，Word 本身记录的是音乐创作。播放器使用本次上传的 MP3。</p>
+    </section>
+  </main>
+  <footer class="site-footer"><div><p>未来校园 <span lang="en">· Tomorrow’s Campus</span></p><p>肖悦瞳 · 四（5）班 <span>2026.11.23</span></p></div><a href="#work-title">回到顶部 <span aria-hidden="true">↑</span></a></footer>
+</body>
+</html>
