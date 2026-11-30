@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#2563eb">
+  <meta name="theme-color" content="#102936">
   <meta name="description" content="肖悦瞳的 AIGC 作品《未来校园》：三栋火箭教学楼、全息英语课堂与 VR 运动，以及一分钟校园配乐。查看四轮图像创作过程、配乐设计与完整提示词。">
   <title>未来校园 · Tomorrow’s Campus | AIGC 图像与音乐作品</title>
-  <link rel="stylesheet" href="./music.css">
-  <script src="./music.js" defer></script>
+  <link rel="stylesheet" href="./music.css?v=exhibition-1">
+  <script src="./music.js?v=exhibition-1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -19,6 +19,7 @@
       </a>
       <nav aria-label="本页导航">
         <a href="#film">讲解视频</a>
+        <a href="#showcase">作品与配乐</a>
         <a href="#process">图像创作</a>
         <a href="#music-design">配乐设计</a>
         <a href="#prompts">提示词</a>
@@ -43,20 +44,20 @@
     </section>
 
     <section class="content-section" id="film" aria-labelledby="film-heading">
-      <div class="section-heading"><h2 id="film-heading">听悦瞳讲《未来校园》</h2><a class="text-download" href="./assets/campus-invitation.mp4?v=e6e117a2" download="未来校园-动态片头版-童声配音版.mp4">下载视频</a></div>
+      <div class="section-heading"><h2 id="film-heading">听悦瞳讲《未来校园》</h2><a class="text-download" href="./assets/campus-invitation.mp4?v=c14fde47" download="未来校园-全景运镜版-童声配音版.mp4">下载视频</a></div>
       <p class="section-lead">64 秒 · 童声配音 · 中文字幕</p>
-      <video controls playsinline preload="none" poster="./assets/campus-film-title.webp?v=e8fed388" aria-labelledby="film-heading" width="1920" height="1080" style="display:block;width:100%;height:auto;border-radius:12px;background:#102936">
-        <source src="./assets/campus-invitation.mp4?v=e6e117a2" type="video/mp4">
-        <a href="./assets/campus-invitation.mp4?v=e6e117a2">打开视频</a>
+      <video controls playsinline preload="metadata" poster="./assets/campus-film-title.webp?v=830aa072" aria-labelledby="film-heading" width="1920" height="1080">
+        <source src="./assets/campus-invitation.mp4?v=c14fde47" type="video/mp4">
+        <a href="./assets/campus-invitation.mp4?v=c14fde47">打开视频</a>
       </video>
     </section>
 
-    <section class="showcase" aria-label="图像作品与配乐">
+    <section id="showcase" class="showcase" aria-label="图像作品与配乐">
       <figure class="artwork" id="artwork">
         <a class="artwork-link" href="./assets/campus.png" target="_blank" rel="noopener" aria-label="在新窗口查看未来校园原图">
           <picture>
             <source srcset="./assets/campus.webp" type="image/webp">
-            <img src="./assets/campus.png" width="1670" height="942" fetchpriority="high" decoding="async" alt="未来校园全景：三栋火箭形教学楼，左侧教室显示英语全息课程；操场上的 VR 投篮、游泳模拟器和跑步机前后错开，泳者由黄色弹力绳支撑；右侧餐厅内，多种机器人朝不同方向送餐。">
+            <img src="./assets/campus.png" width="1670" height="942" loading="lazy" decoding="async" alt="未来校园全景：三栋火箭形教学楼，左侧教室显示英语全息课程；操场上的 VR 投篮、游泳模拟器和跑步机前后错开，泳者由黄色弹力绳支撑；右侧餐厅内，多种机器人朝不同方向送餐。">
           </picture>
         </a>
         <figcaption>
@@ -108,24 +109,28 @@
         <li class="process-step">
           <div class="step-number" aria-hidden="true">01</div>
           <div class="step-body"><p class="step-eyebrow">提出整体想象</p><h3>让未来校园成形</h3><p>三栋火箭造型教学楼、VR 运动操场、机器人餐厅与全息教室，一同构成校园的主要场景。</p>
+            <a class="round-image" href="./assets/round-1.webp" target="_blank" rel="noopener" aria-label="查看第1轮作品大图"><img src="./assets/round-1.webp" width="1439" height="810" loading="lazy" decoding="async" alt="第一轮校园全景，三台运动设备并排放在操场上"></a>
             <details><summary>第1轮原始提示词</summary><blockquote>一个未来校园，里面有3栋教学楼是火箭的造型，前面是个操场操场上面有VR模拟投篮和VR模拟游泳，还有一个模拟跑步机操场旁边有一个餐厅餐厅里面有很多机器人在送餐教室里是全息投影，帮我生成一张图片</blockquote></details>
           </div>
         </li>
         <li class="process-step">
           <div class="step-number" aria-hidden="true">02</div>
           <div class="step-body"><p class="step-eyebrow">调整空间与细节</p><h3>让运动场景更清楚</h3><p>错开三项运动设备的位置，并为模拟游泳者增加弹力支撑；黄色弹力绳成为设备上的清晰细节。</p>
+            <a class="round-image" href="./assets/round-2.webp" target="_blank" rel="noopener" aria-label="查看第2轮作品大图"><img src="./assets/round-2.webp" width="1438" height="810" loading="lazy" decoding="async" alt="第二轮校园图，运动设备前后错开，黄色弹力绳连接模拟游泳者与设备"></a>
             <details><summary>第2轮原始提示词</summary><blockquote>把操场上VR模拟投篮游泳模拟跑步机错开把模拟游泳设备上的人用橡皮筋固定，其他的不变</blockquote></details>
           </div>
         </li>
         <li class="process-step">
           <div class="step-number" aria-hidden="true">03</div>
           <div class="step-body"><p class="step-eyebrow">丰富校园内容</p><h3>英语课堂与多种机器人</h3><p>全息课程改为英语，餐厅中出现双足、轮式、多层托盘及猫耳造型的送餐机器人。</p>
+            <a class="round-image" href="./assets/round-3.webp" target="_blank" rel="noopener" aria-label="查看第3轮作品大图"><img src="./assets/round-3.webp" width="1438" height="810" loading="lazy" decoding="async" alt="第三轮校园图，右侧餐厅增加了多种造型的送餐机器人"></a>
             <details><summary>第3轮原始提示词</summary><blockquote>把全息投影中显示的课程改为英语把餐厅里的机器人种类变多，其他不变</blockquote></details>
           </div>
         </li>
         <li class="process-step">
           <div class="step-number" aria-hidden="true">04</div>
           <div class="step-body"><p class="step-eyebrow">完善活动姿态</p><h3>让送餐方向自然变化</h3><p>机器人分别朝向不同餐桌与通道，呈现正面、侧面及背面的送餐姿态，形成最终展示的画面。</p>
+            <a class="round-image" href="./assets/campus.png" target="_blank" rel="noopener" aria-label="查看第4轮作品大图"><img src="./assets/campus.webp" width="1670" height="942" loading="lazy" decoding="async" alt="第四轮完整校园作品，餐厅机器人朝向不同餐桌"></a>
             <details><summary>第4轮原始提示词</summary><blockquote>机器人不要都找一个方向，其他不变</blockquote></details>
           </div>
         </li>

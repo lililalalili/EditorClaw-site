@@ -163,3 +163,10 @@
   if (audio.error) showAudioError();
   else if (audio.readyState > 0) updateMetadata();
 })();
+
+const filmPlayer = document.querySelector("#film video");
+const soundtrackPlayer = document.getElementById("campus-audio");
+if (filmPlayer && soundtrackPlayer) {
+  filmPlayer.addEventListener("play", () => soundtrackPlayer.pause());
+  soundtrackPlayer.addEventListener("play", () => filmPlayer.pause());
+}
