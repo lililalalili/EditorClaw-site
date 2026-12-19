@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>三箱橘子各有多重？｜四年级数学</title>
+<style>
+:root{--font-size-base:16px;--foreground:#153d39;--muted-foreground:#52736e;--viz-series-1:#149881;--viz-series-2:#f69411}
+body{margin:0;background:#fbf7ed;color:var(--foreground);font:16px/1.7 system-ui,sans-serif}
+main{max-width:680px;margin:auto;padding:28px 14px}header{color:#a64904;font-weight:700;letter-spacing:2px}h1{font-size:clamp(24px,5vw,34px);margin:6px 0}p{margin:8px 0 18px}section,details{background:white;border-radius:20px;padding:clamp(12px,3vw,24px);box-shadow:0 4px 22px #6538090a;margin:14px 0}h3{margin:0}.viz-row,.viz-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.viz-row{font-size:14px}.btn{border:0;background:#eef4f1;color:#174b42;font:inherit;font-weight:600;border-radius:12px;padding:10px 12px;cursor:pointer;min-height:48px}.btn-primary{background:#006757;color:white;flex:1}.btn:disabled{opacity:.45}summary{cursor:pointer;font-weight:700}#hint{color:#874100;margin:15px 0 0}strong{color:#006757}
+</style></head><body><main>
+<header>四年级数学 · 线段图</header><h1>🍊 三箱橘子各有多重？</h1>
+<p>甲、乙、丙三箱橘子一共重 133 千克。乙箱比甲箱的 2 倍少 10 千克，丙箱比乙箱少 7 千克。</p>
+<section>
+<div id="orange-boxes" lang="zh-CN" role="group" aria-label="三箱橘子补齐线段图">
+  <style>
+    #orange-boxes { color:var(--foreground); display:grid; grid-template-columns:minmax(0,1fr); gap:calc(var(--font-size-base) * .5) }
+    #orange-boxes .ob-key { display:inline-flex; align-items:center; gap:calc(var(--font-size-base) * .38) }
+    #orange-boxes .ob-chip { display:inline-block; width:1.3em; height:.85em; border-radius:2px }
+    #orange-boxes .ob-actual { background:color-mix(in srgb,var(--viz-series-1) 32%,transparent) }
+    #orange-boxes .ob-add { background:color-mix(in srgb,var(--viz-series-2) 44%,transparent) }
+    #orange-boxes .ob-gap { background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--viz-series-2) 26%,transparent) 0 2px,transparent 2px 6px),color-mix(in srgb,var(--viz-series-2) 7%,transparent) }
+    #orange-boxes .ob-graph { display:block; width:100%; overflow:visible }
+    #orange-boxes .ob-graph text { fill:var(--foreground); font-family:inherit; font-weight:500 }
+    #orange-boxes .ob-graph .ob-guide { stroke:var(--muted-foreground); stroke-width:1.25; fill:none }
+    #orange-boxes .ob-base { fill:var(--viz-series-1); fill-opacity:.32 }
+    #orange-boxes .ob-extra { fill:var(--viz-series-2); fill-opacity:.44 }
+    #orange-boxes .ob-actions { margin-top:calc(var(--font-size-base) * .5) }
+  </style>
+  <h3 class="tabular-nums" aria-live="polite" data-total>原来共 133 千克</h3>
+  <div class="viz-row" aria-label="图例" data-legend>
+    <span class="ob-key"><span class="ob-chip ob-actual" aria-hidden="true"></span><span data-unit>原有的</span></span>
+    <span class="ob-key" data-hide><span class="ob-chip ob-gap" aria-hidden="true"></span>还差的</span>
+    <span class="ob-key" data-hide><span class="ob-chip ob-add" aria-hidden="true"></span>补上的</span>
+    <span class="text-muted" data-hide>（千克）</span>
+  </div>
+  <svg class="ob-graph tabular-nums" role="img" aria-label="三箱橘子的线段图" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <pattern id="ob-missing" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+        <rect width="6" height="6" fill="var(--viz-series-2)" fill-opacity=".07"></rect>
+        <rect width="2" height="6" fill="var(--viz-series-2)" fill-opacity=".26"></rect>
+      </pattern>
+    </defs>
+    <g data-bars></g>
+  </svg>
+  <div class="ob-actions">
+    <div class="viz-controls">
+      <button type="button" data-back class="btn" disabled>上一步</button>
+      <button type="button" data-next class="btn btn-primary">给丙补 7 千克</button>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const root = document.getElementById('orange-boxes');
+      const svg = root.querySelector('.ob-graph');
+      const group = root.querySelector('[data-bars]');
+      const total = root.querySelector('[data-total]');
+      const back = root.querySelector('[data-back]');
+      const next = root.querySelector('[data-next]');
+      const names = ['原来共 133 千克','乙、丙一样重，共 140 千克','补齐后共 160 千克','5 份共 160 千克'];
+      const actions = ['给丙补 7 千克','乙、丙各补 10 千克','数一数有几份','再看一遍'];
+      const descriptions = [
+        '甲是1份。乙比2份少10千克。丙比乙少7千克，离2份还差7千克和10千克。',
+        '丙补了7千克，和乙一样重。乙、丙各比2份少10千克。',
+        '乙补了10千克，丙先补7千克又补10千克，两箱各重2份。',
+        '甲有1份，补齐后的乙有2份，丙也有2份，一共有5份。'
+      ];
+      let state = 0;
+      function make(type, attrs, label) {
+        const node = document.createElementNS('http://www.w3.org/2000/svg',type);
+        Object.entries(attrs).forEach(([key,value])=>node.setAttribute(key,value));
+        if (label !== undefined) node.textContent=label;
+        group.appendChild(node);
+        return node;
+      }
+      function paint(animate) {
+        const width=svg.getBoundingClientRect().width;
+        if (!width) return;
+        const em=parseFloat(getComputedStyle(root).fontSize)||14;
+        const x0=2.65*em, extent=width-x0-3, step=extent/64, barHeight=em*2.45;
+        const X=k=>x0+k*step, Y=r=>em*(1.75+5*r);
+        const height=Y(2)+barHeight/2+em*.42;
+        svg.setAttribute('viewBox',[0,0,width,height].join(' '));
+        svg.setAttribute('height',height);
+        svg.setAttribute('aria-label',descriptions[state]);
+        group.replaceChildren();
+        const textAt=(x,y,label,anchor='middle')=>make('text',{x,y,'text-anchor':anchor,'dy':'.34em'},label);
+        const box=(a,b,r,kind,gap=1.5)=>{
+          const shape=make('rect',{x:X(a)+gap,y:Y(r)-barHeight/2,width:Math.max(0,(b-a)*step-2*gap),height:barHeight,rx:3,class:kind});
+          if(kind==='ob-missing')shape.setAttribute('fill','url(#ob-missing)');
+          return shape;
+        };
+        const motion=animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function expand(shape,delay=0){
+          if(!motion || !shape.animate) return;
+          shape.style.transformBox='fill-box';
+          shape.style.transformOrigin='left center';
+          shape.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:360,easing:'ease-out',delay,fill:'backwards'});
+        }
+        ['甲箱','乙箱','丙箱'].forEach((label,i)=>textAt(0,Y(i),label,'start'));
+        const guideY=Y(1)-barHeight/2-em*.58;
+        make('path',{d:'M '+X(0)+' '+(guideY+6)+' V '+guideY+' H '+X(64)+' v 6 M '+X(32)+' '+guideY+' v 6',class:'ob-guide'});
+        textAt(X(32),guideY-em*1.03,'甲箱的 2 倍');
+        if (state===3) {
+          [[0,0],[0,1],[32,1],[0,2],[32,2]].forEach(([start,row],i)=>{
+            const part=box(start,start+32,row,'ob-base');
+            expand(part,i*145);
+            textAt(X(start+16),Y(row),'第 '+(i+1)+' 份');
+          });
+        } else {
+          for(let r=0;r<3;r++){
+            box(0,32,r,'ob-base');
+            textAt(X(16),Y(r),'1 份');
+          }
+          box(32,54,1,'ob-base');
+          box(32,47,2,'ob-base');
+          [[47,54,2,1],[54,64,1,2],[54,64,2,2]].forEach(([a,b,r,at])=>{
+            const filled=state>=at;
+            const mark=box(a,b,r,filled?'ob-extra':'ob-missing',1);
+            if(state===at)expand(mark);
+            textAt(X((a+b)/2),Y(r),String(b-a));
+          });
+        }
+      }
+      function change(value){
+        const old=state;
+        state=value;
+        total.textContent=names[state];
+document.getElementById('hint').textContent=['把甲箱看作 1 份。给丙箱补上 7 千克，它会和哪箱一样重？','133 ＋ 7 ＝ 140（千克）。现在丙和乙一样重，离 2 份还各差多少？','140 ＋ 10 ＋ 10 ＝ 160（千克）。数一数，现在一共有几个甲箱那么重？','甲有 1 份，乙和丙各有 2 份。160 千克平均分成 5 份，每份是多少？'][state];
+        root.querySelector('[data-unit]').textContent=state===3?'每份都和甲箱一样重':'原有的';
+        root.querySelectorAll('[data-hide]').forEach(item=>item.style.display=state===3?'none':'');
+        back.disabled=state===0;
+        next.textContent=actions[state];
+        paint(state>old);
+      }
+      back.addEventListener('click',()=>change(Math.max(state-1,0)));
+      next.addEventListener('click',()=>change((state+1)%4));
+      paint(false);
+      if(window.ResizeObserver)new ResizeObserver(()=>paint(false)).observe(svg);else window.addEventListener('resize',()=>paint(false));
+    })();
+  </script>
+</div>
+
+<p id="hint" aria-live="polite">把甲箱看作 1 份。给丙箱补上 7 千克，它会和哪箱一样重？</p></section>
+<details><summary>算好了吗？点开核对答案</summary>
+<p>丙先补 7 千克才和乙一样重，接着乙、丙各补 10 千克，才都凑够 2 份。</p>
+补齐后共重 133 ＋ 7 ＋ 10 ＋ 10 ＝ 160（千克）<br>一共有 1 ＋ 2 ＋ 2 ＝ 5（份）<p><strong>甲箱</strong>　160 ÷ 5 ＝ 32（千克）<br><strong>乙箱</strong>　32 × 2 − 10 ＝ 54（千克）<br><strong>丙箱</strong>　54 − 7 ＝ 47（千克）</p>验算　32 ＋ 54 ＋ 47 ＝ 133（千克）</details></main></body></html>
