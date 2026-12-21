@@ -5,7 +5,6 @@
 
 曲名：未来校园 / Tomorrow's Campus
 平台：Runway
-提交日期：2026年11月23日（北京时间）
 时长设置：60秒
 纯器乐设置：开启（forceInstrumental = true）
 风格目标：明亮、温暖、轻快的科幻校园背景音乐
